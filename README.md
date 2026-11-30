@@ -18,4 +18,10 @@ Plain static files with no build step; open `index.html` in a browser.
   mark and its raster versions. `python3 tools/make-images.py` regenerates the
   raster ones (needs `rsvg-convert`).
 
+## Deployment
+
+GitHub Pages serves the `master` branch as it is, at the domain in `CNAME`.
+A push is all it takes. `.nojekyll` tells Pages not to run the files through
+Jekyll. DNS for `868.no` must point at `868-no.github.io`.
+
 The Discord and Facebook icons are from Font Awesome Free (CC BY 4.0).
