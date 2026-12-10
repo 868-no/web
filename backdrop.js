@@ -48,7 +48,7 @@
     const columns = Math.ceil(width / TILE)
     const rows = Math.ceil(height / TILE)
     ctx.lineWidth = 1
-    ctx.strokeStyle = 'rgba(0, 0, 0, 0.55)'
+    ctx.strokeStyle = 'rgba(0, 0, 0, 0.7)'
     ctx.fillStyle = '#000'
     ctx.beginPath()
     for (let ty = -1; ty <= rows; ty++) {
@@ -122,7 +122,8 @@
     canvas.height = Math.round(innerHeight * scale)
     ctx.setTransform(scale, 0, 0, scale, 0, 0)
     const style = getComputedStyle(document.documentElement)
-    line = style.getPropertyValue('--line').trim()
+    // --mesh: the hairline colour (--line) taken a step towards the text, so the mesh shows against the page.
+    line = style.getPropertyValue('--mesh').trim() || style.getPropertyValue('--line').trim()
     accent = style.getPropertyValue('--accent').trim()
     paint(performance.now())
   }

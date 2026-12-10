@@ -10,6 +10,7 @@
   --panel: #151a21;
   --panel2: #1b222b;
   --line: #2a323c;
+  --mesh: #46515d;
   --text: #e6edf3;
   --muted: #8b949e;
   --accent: #4cc9f0;
@@ -32,6 +33,7 @@
   --panel: #fff;
   --panel2: #eef1f4;
   --line: #d0d7de;
+  --mesh: #a9b3bd;
   --text: #1f2328;
   --muted: #59636e;
   --accent: #0a7ea4;
@@ -50,6 +52,7 @@
     --panel: #fff;
     --panel2: #eef1f4;
     --line: #d0d7de;
+    --mesh: #a9b3bd;
     --text: #1f2328;
     --muted: #59636e;
     --accent: #0a7ea4;
@@ -66,8 +69,10 @@
 html { background: var(--bg); }
 body { margin: 0; color: var(--text); font-size: 1rem; line-height: 1.5; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 
-/* Background: the animated mesh that backdrop.js draws, behind everything. */
-.backdrop { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: 0.75; }
+/* Background: the animated mesh that backdrop.js draws. It belongs to the hero:
+   strongest above the title and gone by the end of the lede, however tall the
+   window is, so the sections below lie on a plain background. */
+.backdrop { --fade: linear-gradient(to bottom, #000 6rem, transparent 27rem); position: absolute; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; pointer-events: none; -webkit-mask-image: var(--fade); mask-image: var(--fade); }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 p { margin: 0; }
@@ -83,18 +88,30 @@ p { margin: 0; }
 .segmented label + label span { border-left: 1px solid var(--line); }
 .segmented input:checked + span { background: var(--pressed); color: var(--text); }
 .segmented input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -2px; }
-.theme { position: absolute; top: 0.75rem; right: 0.75rem; background: var(--overlay-strong); }
+.theme { background: var(--overlay-strong); }
 
-/* A landing page: everything in one column, centred in the window when it fits. */
-main { flex: 1 0 auto; width: 100%; max-width: 62rem; margin: 0 auto; padding: 2rem 1rem 3rem; display: flex; flex-direction: column; gap: 4rem; }
+/* The top bar, the same on every page: an island, as wide as the content
+   below it. The mark and name are the way home, then the other pages (the one
+   you are on is pressed in, like the theme switch), then the theme switch. */
+.bar { width: calc(100% - 2rem); max-width: 60rem; margin: 0.75rem auto 0; padding: 0.5rem 0.625rem 0.5rem 0.875rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; border: 1px solid var(--line); border-radius: var(--island-r); background: var(--overlay-strong); box-shadow: var(--elev-island); }
+.brand { display: flex; align-items: center; gap: 0.5rem; font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.01em; }
+.brand svg { flex: none; fill: var(--text); }
+.brand path { fill: none; stroke: var(--accent); stroke-width: 2; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-right: auto; }
+.bar nav a { padding: 0.25rem 0.625rem; border-radius: 0.375rem; color: var(--muted); font-weight: 600; }
+.bar nav a:hover { color: var(--text); background: var(--panel2); }
+.bar nav a[aria-current] { color: var(--text); background: var(--pressed); }
 
-/* Text that lies straight on the page gets a soft patch of the background
-   colour, fitted to the text itself, so the mesh fades out behind it instead
-   of running through the letters. */
-.hero h1, .pitch, .lede, h2, .features li, footer p { --patch: color-mix(in srgb, var(--bg) 88%, transparent); width: fit-content; background: var(--patch); box-shadow: 0 0 1.25rem 1rem var(--patch); border-radius: 0.5rem; }
-.hero h1, .pitch, .lede, h2, footer p { margin-inline: auto; }
+/* A landing page in one column. The hero is centred and is the only thing
+   that is; everything below it shares one left edge. */
+main { flex: 1 0 auto; width: 100%; max-width: 62rem; margin: 0 auto; padding: 1rem 1rem 4rem; display: flex; flex-direction: column; gap: 4.5rem; }
 
-.hero { text-align: center; padding: clamp(2rem, 9vh, 6rem) 0 1rem; }
+/* The hero's text lies on the mesh, so each line gets a soft patch of the
+   background colour, fitted to the text itself: the mesh fades out behind it
+   instead of running through the letters. */
+.hero h1, .pitch, .lede { --patch: color-mix(in srgb, var(--bg) 88%, transparent); width: fit-content; margin-inline: auto; background: var(--patch); box-shadow: 0 0 1.25rem 1rem var(--patch); border-radius: 0.5rem; }
+
+.hero { text-align: center; padding: clamp(1.5rem, 5vh, 3.5rem) 0 0; }
 h1 { margin: 0; font-size: clamp(2.5rem, 8vw, 4.75rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
 
 /* The pitch in one line: what it does, then what it does without. */
@@ -102,55 +119,119 @@ h1 { margin: 0; font-size: clamp(2.5rem, 8vw, 4.75rem); font-weight: 700; line-h
 .pitch span { color: var(--accent); white-space: nowrap; }
 .lede { max-width: 40rem; margin-block: 1.25rem 0; font-size: clamp(1.0625rem, 2.2vw, 1.1875rem); text-wrap: pretty; }
 
-/* How: three steps, each an island as on the map (a rounded card floating over
-   what lies beneath) and each a link to the tool for that step. Their numbers
-   are nodes, like the configurator's progress and the mesh behind the page. */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
-/* Room above each card for the half of its node that sits over the top edge. */
-.steps li { position: relative; padding-top: 1.375rem; }
+/* Section headings: clearly louder than the titles of the items under them. */
+h2 { margin-block: 0 1.25rem; font-size: 1.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
 
-.card { position: relative; height: 100%; display: flex; flex-direction: column; gap: 0.75rem; padding: 2.25rem 1.5rem 1.5rem; border: 1px solid var(--line); border-radius: var(--island-r); background: var(--overlay-strong); box-shadow: var(--elev-island); transition: transform 0.15s, border-color 0.15s; }
+/* How: three steps, the action the page leads up to. Each is an island as on
+   the map (a rounded card floating over what lies beneath) and a link to the
+   tool for that step. An arrow in the gap after a card leads on to the next. */
+.steps { --arrow-gap: 3rem; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--arrow-gap); }
+.steps li { position: relative; }
+.steps li:not(:last-child)::after { --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-6-6 6 6-6 6'/%3E%3C/svg%3E"); content: ''; position: absolute; left: 100%; top: 50%; width: var(--arrow-gap); height: 1.5rem; translate: 0 -50%; background: var(--muted); -webkit-mask: var(--arrow) center / 1.5rem no-repeat; mask: var(--arrow) center / 1.5rem no-repeat; }
+
+.card { height: 100%; display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--island-r); background: var(--overlay-strong); box-shadow: var(--elev-island); transition: transform 0.15s, border-color 0.15s; }
 .card:hover, .card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
-.card .dot { position: absolute; top: -1.375rem; left: calc(50% - 1.375rem); display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid var(--accent); background: var(--panel); font-weight: 700; font-variant-numeric: tabular-nums; }
-.card:hover .dot, .card:focus-visible .dot { background: var(--pressed); box-shadow: 0 0 0 4px var(--bg-accent); }
 .card .text { flex: 1; display: grid; gap: 0.25rem; align-content: start; }
 .card strong { font-size: 1.1875rem; font-weight: 600; }
 .card .text span { color: var(--muted); text-wrap: pretty; }
-.card .host { color: var(--accent); font-size: 0.875rem; }
+.card .host { color: var(--accent); font-size: 0.875rem; font-weight: 600; }
 .card .host::after { content: ' →'; }
 
 /* 48 x 48 line drawings, as in the configurator. Strokes take the text colour; .fill takes the accent. */
-.graphic { flex: none; width: 3.5rem; height: 3.5rem; fill: none; stroke: var(--text); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.graphic { flex: none; width: 2.5rem; height: 2.5rem; fill: none; stroke: var(--text); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .graphic .fill { fill: var(--bg-accent); stroke: var(--accent); }
 
-/* Why: three reasons the pitch above does not give, each a drawing and two lines, lying on the page like the hero. */
-.features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 2.5rem; }
+/* Why: three reasons the pitch above does not give, each a drawing and two
+   lines, lying straight on the page: quieter than the cards below. */
+.features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
 .features li { display: flex; gap: 1rem; align-items: flex-start; }
-.features .graphic { width: 2.75rem; height: 2.75rem; }
 .features strong { display: block; font-size: 1.0625rem; font-weight: 600; }
 .features span { color: var(--muted); text-wrap: pretty; }
 
-.join { text-align: center; }
-h2 { margin-block: 0 1.5rem; text-align: center; font-size: 0.9375rem; text-transform: uppercase; letter-spacing: 0.07em; }
-.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+/* Join: the page's closing band, its text on the left and the two ways in on the right. */
+.join { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--island-r); background: var(--panel); }
+.join h2 { margin-bottom: 0.25rem; }
+.join p { color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .button { display: inline-flex; align-items: center; gap: 0.625rem; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 0.375rem; padding: 0.625rem 1.125rem; font-weight: 600; }
 .button:hover { border-color: var(--accent); }
 .button svg { width: 1.25rem; height: 1.25rem; fill: currentcolor; }
 
 footer { flex: none; padding: 0 1rem 1.5rem; text-align: center; color: var(--muted); font-size: 0.8125rem; }
 
-/* Narrower: the steps run downwards, each card's drawing beside its text. */
+/* A page to read, on the left edge the bar and the landing page share. The
+   mesh is a short strip behind its title. Running text keeps to a narrow
+   column; the sections below it use the full width for their tiles. */
+.backdrop.short { --fade: linear-gradient(to bottom, #000 1rem, transparent 12rem); }
+.page { gap: 3.5rem; }
+.page-head { padding-top: 1rem; }
+.page-head h1 { font-size: clamp(2rem, 6vw, 3rem); }
+.page-head p { margin-top: 0.75rem; font-size: 1.0625rem; color: var(--muted); }
+.page-head p, .page section > p, .note { max-width: 42rem; text-wrap: pretty; }
+.page section { display: grid; gap: 1rem; }
+.page section > p { color: var(--muted); }
+
+/* A section opens with its drawing and its heading, so each is told apart at a glance. */
+.section-head { display: flex; align-items: center; gap: 0.875rem; }
+.section-head h2 { margin: 0; }
+
+/* What to know before acting on the page: a quiet panel with an accent edge. */
+.note { padding: 1rem 1.25rem; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0.375rem; background: var(--panel); }
+.note ul { margin: 0.375rem 0 0; padding-left: 1.25rem; color: var(--muted); }
+
+/* Tiles: what a section holds, one panel per thing, two or three abreast. */
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap); }
+.tiles.three { grid-template-columns: repeat(3, 1fr); }
+.tile { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--island-r); background: var(--panel); }
+.tile.wide { grid-column: span 2; }
+.tile-head { display: flex; align-items: center; gap: 0.75rem; }
+.tile h3 { margin: 0; font-size: 1.0625rem; font-weight: 600; }
+.tile p { color: var(--muted); text-wrap: pretty; }
+
+/* A store's own logo, above its name. Logos are drawn for a light page, so
+   each sits on a white chip of one size, in the dark theme too. */
+.tile .logo { align-self: flex-start; box-sizing: content-box; width: 9rem; height: 1.75rem; padding: 0.375rem 0.625rem; margin-bottom: 0.25rem; border: 1px solid var(--line); border-radius: 0.375rem; background: #fff; object-fit: contain; }
+
+/* Where a tile leads: at its foot, so the links line up along a row. */
+.tile .urls { margin-top: auto; padding-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.urls a { color: var(--accent); font-size: 0.9375rem; font-weight: 600; overflow-wrap: anywhere; }
+.urls a:hover { text-decoration: underline; }
+.urls a::after { content: ' →'; }
+
+/* Inside tiles: a plain list of products, a pill, an offer, and pros and cons. */
+.kit { margin: 0; padding-left: 1.25rem; }
+.kit li { padding-block: 0.125rem; }
+.kit span { color: var(--muted); }
+.kit span::before { content: '– '; }
+.tile .tag { align-self: flex-start; padding: 0.125rem 0.625rem; border-radius: 1rem; background: var(--panel2); font-size: 0.8125rem; }
+.tile .offer { padding: 0.625rem 0.75rem; border-radius: 0.375rem; background: var(--bg-accent); color: var(--text); }
+.offer a { color: var(--accent); font-weight: 600; text-decoration: underline; }
+.traits { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.375rem; }
+.traits li { display: grid; grid-template-columns: 1.25rem 1fr; }
+.traits li::before { font-weight: 700; }
+.traits .plus::before { content: '+'; color: var(--accent); }
+.traits .minus::before { content: '−'; color: var(--muted); }
+
+/* Narrower: the steps run downwards, and so do the arrows between them. */
 @media (width <= 48rem) {
-  .features { grid-template-columns: 1fr; gap: 1.5rem; max-width: 30rem; margin: 0 auto; }
-  .steps { grid-template-columns: 1fr; gap: 0.875rem; }
-  .card { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; align-items: center; padding: 2rem 1rem 1rem; }
-  .card .dot { left: 1rem; }
-  .card .graphic { grid-row: 1 / 3; width: 2.75rem; height: 2.75rem; }
-  .card .host { grid-column: 2; }
+  .features { grid-template-columns: 1fr; gap: 1.5rem; }
+  .tiles, .tiles.three { grid-template-columns: 1fr; }
+  .tile.wide { grid-column: auto; }
+  .steps { --arrow-gap: 2.5rem; grid-template-columns: 1fr; }
+  .steps li:not(:last-child)::after { left: 50%; top: 100%; width: 1.5rem; height: var(--arrow-gap); translate: -50% 0; rotate: 90deg; }
+  .card { gap: 0.5rem; padding: 1.25rem; }
 }
 
 @media (width <= 36rem) {
-  main { padding: 1rem 0.75rem 2rem; gap: 3rem; }
+  .bar { width: calc(100% - 1.5rem); padding-inline: 0.625rem 0.5rem; column-gap: 0.5rem; }
+  /* The mark alone is the way home: the name would push the theme switch onto a second line. */
+  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bar nav a { padding-inline: 0.5rem; }
+  .theme span { padding-inline: 0.5rem; }
+  main { padding: 1rem 0.75rem 2.5rem; gap: 3rem; }
+  h2 { font-size: 1.3125rem; }
+  .join { padding: 1.25rem; }
+  .actions { width: 100%; }
   .button { flex: 1 1 9rem; justify-content: center; }
 }
 

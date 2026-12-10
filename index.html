@@ -40,11 +40,18 @@
   <body>
     <canvas class="backdrop" aria-hidden="true"></canvas>
 
-    <div class="theme segmented" role="radiogroup" aria-label="Tema" hidden>
-      <label title="Følg nettleserens lyse eller mørke innstilling"><input type="radio" name="theme" value="system" checked><span>Auto</span></label>
-      <label><input type="radio" name="theme" value="light"><span>Lys</span></label>
-      <label><input type="radio" name="theme" value="dark"><span>Mørk</span></label>
-    </div>
+    <header class="bar">
+      <a class="brand" href="./" aria-current="page"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M8 22 16 9l8 11z" /><circle cx="8" cy="22" r="3" /><circle cx="16" cy="9" r="3" /><circle cx="24" cy="20" r="3" /></svg><span>868.no</span></a>
+      <nav aria-label="Sider">
+        <a href="utstyr/">Utstyr</a>
+        <a href="ressurser/">Ressurser</a>
+      </nav>
+      <div class="theme segmented" role="radiogroup" aria-label="Tema" hidden>
+        <label title="Følg nettleserens lyse eller mørke innstilling"><input type="radio" name="theme" value="system" checked><span>Auto</span></label>
+        <label><input type="radio" name="theme" value="light"><span>Lys</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>Mørk</span></label>
+      </div>
+    </header>
 
     <main>
       <header class="hero">
@@ -96,46 +103,28 @@
         <h2 id="start-heading">Slik kommer du i gang</h2>
         <ol class="steps">
           <li>
-            <a class="card" href="https://wiki.868.no/index.php/Kom_i_Gang">
-              <span class="dot" aria-hidden="true">1</span>
-              <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
-                <path class="fill" d="M24 12c4-3 9-4 16-4v28c-7 0-12 1-16 4z" />
-                <path d="M24 12c-4-3-9-4-16-4v28c7 0 12 1 16 4" />
-                <path d="M13 16c2 0 4 .5 6 1.5M13 23c2 0 4 .5 6 1.5" />
-              </svg>
+            <a class="card" href="utstyr/">
               <span class="text">
-                <strong>Skaff en node</strong>
-                <span>Wikien forklarer hva Meshtastic er og hjelper deg med å velge en node med antenne for 868&nbsp;MHz.</span>
+                <strong>Skaff en radio</strong>
+                <span>Se hvilke radioer som er populære, hva du bør passe på før du kjøper, og hvor du får tak i dem.</span>
               </span>
-              <span class="host">wiki.868.no</span>
+              <span class="host">868.no/utstyr</span>
             </a>
           </li>
           <li>
             <a class="card" href="https://config.868.no/">
-              <span class="dot" aria-hidden="true">2</span>
-              <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
-                <path d="M6 13h36M6 24h36M6 35h36" />
-                <circle class="fill" cx="16" cy="13" r="4.5" />
-                <circle class="fill" cx="32" cy="24" r="4.5" />
-                <circle class="fill" cx="21" cy="35" r="4.5" />
-              </svg>
               <span class="text">
                 <strong>Sett den opp</strong>
-                <span>Koble noden til med USB eller Bluetooth og svar på noen få spørsmål, så får den de norske innstillingene.</span>
+                <span>Koble radioen til med USB eller Bluetooth og svar på noen få spørsmål, så får den de norske innstillingene.</span>
               </span>
               <span class="host">config.868.no</span>
             </a>
           </li>
           <li>
             <a class="card" href="https://map.868.no/">
-              <span class="dot" aria-hidden="true">3</span>
-              <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
-                <path d="M6 12l12-4 12 4 12-4v28l-12 4-12-4-12 4z" />
-                <path class="fill" d="M18 8l12 4v28l-12-4z" />
-              </svg>
               <span class="text">
                 <strong>Finn nettet</strong>
-                <span>Se nodene nær deg og forbindelsene mellom dem på kartet.</span>
+                <span>Se radioene nær deg og forbindelsene mellom dem på kartet.</span>
               </span>
               <span class="host">map.868.no</span>
             </a>
@@ -144,7 +133,10 @@
       </section>
 
       <section class="join" aria-labelledby="join-heading">
-        <h2 id="join-heading">Bli med i fellesskapet</h2>
+        <div>
+          <h2 id="join-heading">Bli med i fellesskapet</h2>
+          <p>Spør om hjelp, del erfaringer og følg med på utbyggingen.</p>
+        </div>
         <div class="actions">
           <a class="button" href="https://discord.gg/e5ZWsehQkR">
             <svg viewBox="0 0 576 512" aria-hidden="true"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0) Copyright 2025 Fonticons, Inc. --><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1 .1s-.6 .4-.8 .8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2c-41.3 7.1-81.6 19.6-119.7 37.1-.3 .1-.6 .4-.8 .7-76.2 113.8-97.1 224.9-86.9 334.5 0 .3 .1 .5 .2 .8s.3 .4 .5 .6c44.4 32.9 94 58 146.8 74.2 .4 .1 .8 .1 1.1 0s.7-.4 .9-.7c11.3-15.4 21.4-31.8 30-48.8 .1-.2 .2-.5 .2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6 .2-.9 .3-.5 .6-.7c3.1-2.3 6.2-4.7 9.1-7.1 .3-.2 .6-.4 .9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1 .7-.2 1-.2s.7 .2 .9 .4c2.9 2.4 6 4.9 9.1 7.2 .2 .2 .4 .4 .6 .7s.2 .6 .2 .9-.1 .6-.3 .9-.4 .5-.6 .6c-14.7 8.6-30 15.9-45.9 21.8-.2 .1-.5 .2-.7 .4s-.3 .4-.4 .7-.1 .5-.1 .8 .1 .5 .2 .8c8.8 17 18.8 33.3 30 48.8 .2 .3 .6 .6 .9 .7s.8 .1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2 .2-.2 .4-.4 .5-.6s.2-.5 .2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2zm195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2z"/></svg>
