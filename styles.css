@@ -220,19 +220,26 @@ footer { flex: none; padding: 0 1rem 1.5rem; text-align: center; color: var(--mu
   .steps { --arrow-gap: 2.5rem; grid-template-columns: 1fr; }
   .steps li:not(:last-child)::after { left: 50%; top: 100%; width: 1.5rem; height: var(--arrow-gap); translate: -50% 0; rotate: 90deg; }
   .card { gap: 0.5rem; padding: 1.25rem; }
+  /* The bar in two rows: the mark and the theme switch, then the links on a row of their own. */
+  .bar nav { order: 1; width: 100%; margin-inline: -0.375rem; }
+  .theme { margin-left: auto; }
 }
 
 @media (width <= 36rem) {
   .bar { width: calc(100% - 1.5rem); padding-inline: 0.625rem 0.5rem; column-gap: 0.5rem; }
-  /* The mark alone is the way home: the name would push the theme switch onto a second line. */
-  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .bar nav a { padding-inline: 0.5rem; }
+  .bar nav { margin-inline: -0.25rem; justify-content: space-between; gap: 0; }
+  .bar nav a { padding-inline: 0.25rem; font-size: 0.9375rem; }
   .theme span { padding-inline: 0.5rem; }
   main { padding: 1rem 0.75rem 2.5rem; gap: 3rem; }
   h2 { font-size: 1.3125rem; }
   .join { padding: 1.25rem; }
   .actions { width: 100%; }
   .button { flex: 1 1 9rem; justify-content: center; }
+}
+
+/* The narrowest phones: all five links still on one row. */
+@media (width <= 24rem) {
+  .bar nav a { padding-inline: 0.1875rem; font-size: 0.875rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
