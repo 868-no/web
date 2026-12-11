@@ -36,7 +36,7 @@
   --mesh: #a9b3bd;
   --text: #1f2328;
   --muted: #59636e;
-  --accent: #0a7ea4;
+  --accent: #086f91;
   --pressed: #d4ecf6;
   --shadow: #0003;
   --bg-accent: #dcf1f8;
@@ -55,7 +55,7 @@
     --mesh: #a9b3bd;
     --text: #1f2328;
     --muted: #59636e;
-    --accent: #0a7ea4;
+    --accent: #086f91;
     --pressed: #d4ecf6;
     --shadow: #0003;
     --bg-accent: #dcf1f8;
@@ -230,6 +230,8 @@ footer { flex: none; padding: 0 1rem 1.5rem; text-align: center; color: var(--mu
   .bar nav { margin-inline: -0.25rem; justify-content: space-between; gap: 0; }
   .bar nav a { padding-inline: 0.25rem; font-size: 0.9375rem; }
   .theme span { padding-inline: 0.5rem; }
+  /* The pitch's second half starts a line of its own, and may break if it is still too wide. */
+  .pitch span { display: block; white-space: normal; text-wrap: balance; }
   main { padding: 1rem 0.75rem 2.5rem; gap: 3rem; }
   h2 { font-size: 1.3125rem; }
   .join { padding: 1.25rem; }
