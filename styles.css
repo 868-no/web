@@ -157,6 +157,12 @@ h2 { margin-block: 0 1.25rem; font-size: 1.5rem; font-weight: 700; line-height: 
 .button:hover { border-color: var(--accent); }
 .button svg { width: 1.25rem; height: 1.25rem; fill: currentcolor; }
 
+/* The last row of the join panel, under a divider: a pointer to the sister
+   site, quieter than the panel's own links. */
+.elsewhere { flex: 1 1 100%; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.9375rem; text-wrap: pretty; }
+.elsewhere a { color: var(--accent); font-weight: 600; }
+.elsewhere a:hover { text-decoration: underline; }
+
 footer { flex: none; padding: 0 1rem 1.5rem; text-align: center; color: var(--muted); font-size: 0.8125rem; }
 
 /* A page to read, on the left edge the bar and the landing page share. The
