@@ -12,8 +12,10 @@ Plain static files with no build step; open `index.html` in a browser.
 - `utstyr/index.html`: popular radios, ESP32 or nRF52, manufacturers and
   resellers. The stores' logos are in `logos/`.
 - `ressurser/index.html`: links to documentation, tools and communities.
+- `sammenligning/index.html`: Meshtastic and MeshCore compared. Not in the top
+  bar; the landing page's join panel links to it.
 - The top bar and the footer are copied by hand into each page: change one,
-  change all three.
+  change all four.
 - `styles.css`: the look of the [map](https://github.com/868-no/map) and the
   [configurator](https://github.com/868-no/configurator): same colour tokens
   (dark and light), type and island panels.

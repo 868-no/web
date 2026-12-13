@@ -254,3 +254,8 @@ footer { flex: none; padding: 0 1rem 1.5rem; text-align: center; color: var(--mu
   .card { transition: none; }
   .card:hover, .card:focus-visible { transform: none; }
 }
+
+/* A term with a vocabulary hint: a dotted underline, and the bubble hints.js
+   shows for it, in the page's own coordinates so it scrolls with the text. */
+.term { text-decoration: underline dotted var(--muted); text-underline-offset: 0.2em; cursor: help; }
+.hint { position: absolute; z-index: 10; max-width: min(20rem, calc(100vw - 1.5rem)); padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 0.375rem; background: var(--panel2); color: var(--text); font-size: 0.875rem; line-height: 1.4; box-shadow: var(--elev-island); pointer-events: none; }
