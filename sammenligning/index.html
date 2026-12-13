@@ -54,7 +54,7 @@
     <main class="page">
       <header class="page-head">
         <h1>Meshtastic og MeshCore</h1>
-        <p>Meshtastic og MeshCore er to systemer for tekstmeldinger over radio, uten mobilnett og uten internett. I begge sender små, rimelige radioer meldingene videre til hverandre. De løser den samme oppgaven, og gjør mye av det på samme måte. Her er noen av likhetene og forskjellene.</p>
+        <p>Meshtastic og MeshCore er to systemer for tekstmeldinger over radio, uten mobilnett og uten internett. I begge sender små, rimelige radioer meldingene videre til hverandre. De løser den samme oppgaven, og gjør mye på samme måte. Her er noen av likhetene og forskjellene.</p>
       </header>
 
       <section aria-labelledby="g0">
@@ -82,7 +82,7 @@
           <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M7 31q8.5-22 17 0q8.5-22 17 0" /><circle class="fill" cx="7" cy="33" r="3.5" /><circle class="fill" cx="24" cy="33" r="3.5" /><circle class="fill" cx="41" cy="33" r="3.5" /></svg>
           <h2 id="g1">Hopp</h2>
         </div>
-        <p>Begge støtter flere <span class="term" data-hint="Hver gang en pakke sendes videre av en ny node, er det ett hopp.">hopp</span> enn det som er praktisk brukbart.</p>
+        <p>Begge støtter flere <span class="term" data-hint="Hver gang en pakke sendes videre av en ny node, er det ett hopp.">hopp</span> enn det som er nyttig i praksis.</p>
         <ul class="tiles">
           <li class="tile">
             <h3>Meshtastic</h3>
@@ -102,48 +102,199 @@
 
       <section aria-labelledby="g2">
         <div class="section-head">
-          <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M8 24h16M24 24l15-12M24 24l15 12" /><circle class="fill" cx="24" cy="24" r="4.5" /><circle cx="8" cy="24" r="3" /><circle cx="40" cy="11" r="3" /><circle cx="40" cy="37" r="3" /></svg>
-          <h2 id="g2">Ruting</h2>
-        </div>
-        <p>Begge bruker en variant av <span class="term" data-hint="Hver node som hører pakken, sender den videre én gang, så den sprer seg utover i meshen.">flooding</span> for pakker til alle, og en variant av <span class="term" data-hint="Pakken følger én bestemt vei mot mottakeren, i stedet for å spres til alle.">ruting</span> for pakker til én node. I begge systemene blir mesteparten av pakkene i en mesh likevel floodet.</p>
-        <p>For Meshtastic var 77&nbsp;% av pakkene som nådde <span class="term" data-hint="Serveren gatewayene sender til. Kartet på map.868.no leser derfra.">den norske MQTT-serveren</span> 6.–12. desember 2026 pakker til alle, og 23&nbsp;% pakker til én node, av rundt 58&nbsp;000 pakker. Pakker til én node floodes også inntil en vei er lært, så andelen som ble floodet er minst så høy.</p>
-        <p class="urls"><a href="https://map.868.no/">map.868.no</a></p>
-        <p>For MeshCore viser en måling fra en <span class="term" data-hint="En MeshCore-node som bare sender andres pakker videre.">repeater</span> i Atlanta i juni 2026 at 87&nbsp;% av pakkene ble floodet og 12&nbsp;% rutet, av rundt 17&nbsp;000 pakker på 80 timer.</p>
-        <p class="urls"><a href="https://loomwave.org/rfc/case-study-meshcore.md">loomwave.org</a></p>
-      </section>
-
-      <section aria-labelledby="g3">
-        <div class="section-head">
           <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path class="fill" d="M8 16h12v22H8z" /><path d="M12 21h4" /><path d="M34 38V18M28 38h12" /><path d="M29 13a7 7 0 0 1 10 0M25.5 9.5a12 12 0 0 1 17 0" /></svg>
-          <h2 id="g3">Roller</h2>
+          <h2 id="g2">Roller</h2>
         </div>
         <p>Begge systemene støtter stort sett de samme måtene å bygge en mesh på. Begge har egne roller for klienter som ikke sender andres pakker videre, og egne roller for infrastruktur som alltid gjør det.</p>
       </section>
 
-      <section aria-labelledby="g4">
+      <section aria-labelledby="g3">
         <div class="section-head">
-          <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M14 15v-5h26v22h-5" /><path class="fill" d="M8 16h26v22H8z" /></svg>
-          <h2 id="g4">Duplikater</h2>
+          <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M8 24h16M24 24l15-12M24 24l15 12" /><circle class="fill" cx="24" cy="24" r="4.5" /><circle cx="8" cy="24" r="3" /><circle cx="40" cy="11" r="3" /><circle cx="40" cy="37" r="3" /></svg>
+          <h2 id="g3">Adressering</h2>
         </div>
-        <p>Når pakker floodes, hører hver node den samme pakken flere ganger, fra ulike noder som sender den videre. Målinger fra én node i hvert system tyder på at omfanget er omtrent det samme.</p>
+        <p>En pakke er enten til alle eller til én node. Begge systemene bruker en variant av <span class="term" data-hint="Hver node som hører pakken, sender den videre én gang, så den sprer seg utover i meshen.">flooding</span> for pakker til alle, og en variant av <span class="term" data-hint="Pakken følger én bestemt rute mot mottakeren, i stedet for å spres til alle.">ruting</span> for pakker til én node. Hvis ingen rute til noden er kjent, floodes pakken likevel.</p>
         <ul class="tiles">
           <li class="tile">
             <h3>Meshtastic</h3>
-            <p>En <span class="term" data-hint="En node som også sender det den hører videre til internett.">gateway</span> i Trøndelag registrerte rundt 40&nbsp;000 <span class="term" data-hint="Én gang en node hører en pakke. Samme pakke kan gi flere mottak.">mottak</span> fra andre noder 6.–12. desember 2026, av rundt 11&nbsp;000 pakker. 73&nbsp;% av mottakene var <span class="term" data-hint="Et mottak av en pakke noden allerede har hørt, sendt videre av en annen node.">duplikater</span>, og det var i snitt 3,7 mottak per pakke. Tallene er de samme for pakker til alle og pakker til én node.</p>
+            <p>Av rundt 58&nbsp;000 pakker som nådde <span class="term" data-hint="Serveren gatewayene sender til. Kartet på map.868.no leser derfra.">den norske MQTT-serveren</span> 6.–12. desember 2026, var 77&nbsp;% til alle og 23&nbsp;% til én node. 96&nbsp;% ble floodet og 4&nbsp;% rutet.</p>
             <p class="urls"><a href="https://map.868.no/">map.868.no</a></p>
           </li>
           <li class="tile">
             <h3>MeshCore</h3>
-            <p>En annen repeater i den samme meshen i Atlanta registrerte rundt 2&nbsp;800 mottak på 16 timer i juni 2026, og 73&nbsp;% av dem var duplikater. Kilden oppgir 45–73&nbsp;% for repeaterne den målte.</p>
-            <p class="urls"><a href="https://loomwave.org/rfc/case-study-meshcore.md">loomwave.org</a></p>
+            <p>Av rundt 88&nbsp;000 pakker hørt av <span class="term" data-hint="En MeshCore-node som melder det den hører til en server på internett, slik en gateway gjør i Meshtastic.">observatører</span> i Norge og Sør-Sverige 7.–12. desember 2026, var 30&nbsp;% til alle og 70&nbsp;% til én node. 84&nbsp;% ble floodet og 16&nbsp;% rutet.</p>
+            <p class="urls"><a href="https://corescope.eth0.no/#/analytics">corescope.eth0.no</a></p>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="g4">
+        <div class="section-head">
+          <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="18" /><circle cx="24" cy="24" r="11" /><circle class="fill" cx="24" cy="24" r="4.5" /></svg>
+          <h2 id="g4">Radiosendinger</h2>
+        </div>
+        <p>På radio kan ingen sending rettes mot én node. Alle noder innen rekkevidde hører den, uansett hvem pakken er til. Ruting bestemmer bare hvem som sender pakken videre, ikke hvem som hører den. Hver gang en pakke sendes videre, opptar den kanalen på nytt for alle rundt, så det er antall <span class="term" data-hint="Én gang en node hører en pakke. Samme pakke kan gi flere mottak.">mottak</span>, ikke antall pakker, som viser hvor travel kanalen er. I begge systemene er det floodede pakker nodene hører mest av.</p>
+        <ul class="tiles">
+          <li class="tile">
+            <h3>Meshtastic</h3>
+            <p>Hos en <span class="term" data-hint="En node som også sender det den hører videre til internett.">gateway</span> i Trøndelag var 96&nbsp;% av mottakene 6.–12. desember 2026 floodede pakker, og 4&nbsp;% rutede.</p>
+            <p class="urls"><a href="https://map.868.no/">map.868.no</a></p>
+          </li>
+          <li class="tile">
+            <h3>MeshCore</h3>
+            <p>Hos observatørene i Norge og Sør-Sverige var 96&nbsp;% av mottakene 7.–12. desember 2026 floodede pakker, og 4&nbsp;% rutede.</p>
+            <p class="urls"><a href="https://corescope.eth0.no/#/analytics">corescope.eth0.no</a></p>
           </li>
         </ul>
       </section>
 
       <section aria-labelledby="g5">
         <div class="section-head">
+          <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M14 15v-5h26v22h-5" /><path class="fill" d="M8 16h26v22H8z" /></svg>
+          <h2 id="g5">Duplikater</h2>
+        </div>
+        <p>Når pakker floodes, hører hver node den samme pakken flere ganger, fra ulike noder som sender den videre. I Meshtastic gjelder det like mye for pakker til én node. I MeshCore gir rutede pakker færre duplikater.</p>
+        <ul class="tiles">
+          <li class="tile">
+            <h3>Meshtastic</h3>
+            <p>Gatewayen i Trøndelag registrerte rundt 40&nbsp;000 mottak fra andre noder 6.–12. desember 2026, fordelt på rundt 11&nbsp;000 pakker. 73&nbsp;% av mottakene var <span class="term" data-hint="Et mottak av en pakke noden allerede har hørt, sendt videre av en annen node.">duplikater</span>, og det var i snitt 3,7 mottak per pakke. Tallene er de samme for pakker til alle og pakker til én node.</p>
+            <p class="urls"><a href="https://map.868.no/">map.868.no</a></p>
+          </li>
+          <li class="tile">
+            <h3>MeshCore</h3>
+            <p>38 observatører i Norge og Sør-Sverige registrerte rundt 800&nbsp;000 mottak 7.–12. desember 2026. 57&nbsp;% av mottakene var duplikater, og det var i snitt 2,3 mottak per pakke. Blant floodede pakker var 58&nbsp;% av mottakene duplikater, blant rutede 27&nbsp;%.</p>
+            <p class="urls"><a href="https://corescope.eth0.no/#/analytics">corescope.eth0.no</a></p>
+          </li>
+        </ul>
+        <figure class="chart">
+          <svg class="plot" viewBox="0 0 480 300" role="img" aria-label="Punktdiagram: andelen duplikater øker med antall naboer, fra rundt 0 % med én nabo til 77 % med 14. Meshtastic-gatewayen i Trøndelag ligger på 73 % med 9 naboer. Fargede felt viser simulerte verdier: MeshCore stiger fra rundt 59 % med 3 naboer til rundt 83 % med 15, Meshtastic fra rundt 50 % med 3 naboer til rundt 77 % med 20.">
+            <path class="grid" d="M40 256.0H466" /><text class="tick" x="34" y="260.0" text-anchor="end">0&#160;%</text>
+            <path class="grid" d="M40 212.8H466" /><text class="tick" x="34" y="216.8" text-anchor="end">20&#160;%</text>
+            <path class="grid" d="M40 169.6H466" /><text class="tick" x="34" y="173.6" text-anchor="end">40&#160;%</text>
+            <path class="grid" d="M40 126.4H466" /><text class="tick" x="34" y="130.4" text-anchor="end">60&#160;%</text>
+            <path class="grid" d="M40 83.2H466" /><text class="tick" x="34" y="87.2" text-anchor="end">80&#160;%</text>
+            <path class="grid" d="M40 40.0H466" /><text class="tick" x="34" y="44.0" text-anchor="end">100&#160;%</text>
+            <polygon class="b1" points="91.1,121.2 108.2,111.5 125.2,105.0 142.2,99.2 159.3,94.0 176.3,89.0 193.4,84.9 210.4,81.5 227.4,78.4 244.5,76.3 261.5,74.3 278.6,72.8 295.6,71.5 312.6,70.0 329.7,70.2 346.7,68.3 346.7,77.2 329.7,82.1 312.6,83.4 295.6,84.1 278.6,86.7 261.5,88.4 244.5,90.8 227.4,94.0 210.4,98.1 193.4,102.4 176.3,106.7 159.3,112.6 142.2,117.1 125.2,122.7 108.2,127.9 91.1,137.2" data-hint="MeshCore, simulert: den midtre halvdelen av mottakerne" />
+            <polygon class="b2" points="74.1,128.6 91.1,133.1 108.2,129.6 125.2,124.5 142.2,119.1 159.3,113.9 176.3,108.7 193.4,104.4 210.4,100.3 227.4,96.6 244.5,93.6 261.5,90.8 278.6,88.6 295.6,87.1 312.6,84.9 329.7,84.3 346.7,83.6 363.8,83.0 380.8,82.8 397.8,83.0 414.9,83.0 431.9,85.1 449.0,84.7 449.0,99.8 431.9,96.4 414.9,96.8 397.8,96.2 380.8,97.5 363.8,97.9 346.7,99.2 329.7,100.9 312.6,102.0 295.6,104.4 278.6,107.2 261.5,110.2 244.5,113.9 227.4,118.0 210.4,122.7 193.4,127.7 176.3,132.7 159.3,138.3 142.2,143.5 125.2,148.0 108.2,154.3 91.1,159.7 74.1,166.1" data-hint="Meshtastic, simulert: den midtre halvdelen av mottakerne" />
+            <text class="tick" x="40.0" y="272" text-anchor="middle">0</text>
+            <text class="tick" x="125.2" y="272" text-anchor="middle">5</text>
+            <text class="tick" x="210.4" y="272" text-anchor="middle">10</text>
+            <text class="tick" x="295.6" y="272" text-anchor="middle">15</text>
+            <text class="tick" x="380.8" y="272" text-anchor="middle">20</text>
+            <text class="tick" x="466.0" y="272" text-anchor="middle">25</text>
+            <text class="tick" x="253.0" y="292" text-anchor="middle">Naboer</text>
+            <text class="tick" x="6" y="28">Duplikater</text>
+            <circle class="s1" cx="150" cy="14" r="4.5" /><text class="key" x="159" y="18">MeshCore</text>
+            <path class="s2" d="M232 8l6 6-6 6-6-6z" /><text class="key" x="242" y="18">Meshtastic</text>
+            <rect class="b1" x="318" y="8" width="9" height="12" /><rect class="b2" x="327" y="8" width="9" height="12" /><text class="key" x="342" y="18">Simulert</text>
+            <circle class="s1" cx="57.0" cy="256.0" r="4.5" data-hint="MeshCore, Oslo: 1 nabo, 0&#160;% duplikater" />
+            <circle class="s1" cx="57.0" cy="255.8" r="4.5" data-hint="MeshCore, Halmstad: 1 nabo, 0&#160;% duplikater" />
+            <circle class="s1" cx="57.0" cy="255.4" r="4.5" data-hint="MeshCore, Vestfold: 1 nabo, 0&#160;% duplikater" />
+            <circle class="s1" cx="57.0" cy="254.3" r="4.5" data-hint="MeshCore, Bergen: 1 nabo, 1&#160;% duplikater" />
+            <circle class="s1" cx="57.0" cy="206.1" r="4.5" data-hint="MeshCore, Oslo: 1 nabo, 23&#160;% duplikater" />
+            <circle class="s1" cx="74.1" cy="220.1" r="4.5" data-hint="MeshCore, Oslo: 2 naboer, 17&#160;% duplikater" />
+            <circle class="s1" cx="74.1" cy="187.7" r="4.5" data-hint="MeshCore, Østfold: 2 naboer, 32&#160;% duplikater" />
+            <circle class="s1" cx="74.1" cy="181.5" r="4.5" data-hint="MeshCore, Trondheim: 2 naboer, 34&#160;% duplikater" />
+            <circle class="s1" cx="74.1" cy="180.2" r="4.5" data-hint="MeshCore, Vestfold: 2 naboer, 35&#160;% duplikater" />
+            <circle class="s1" cx="74.1" cy="166.4" r="4.5" data-hint="MeshCore, Trondheim: 2 naboer, 42&#160;% duplikater" />
+            <circle class="s1" cx="74.1" cy="162.0" r="4.5" data-hint="MeshCore, Vestfold: 2 naboer, 44&#160;% duplikater" />
+            <circle class="s1" cx="91.1" cy="184.9" r="4.5" data-hint="MeshCore, Trondheim: 3 naboer, 33&#160;% duplikater" />
+            <circle class="s1" cx="91.1" cy="174.8" r="4.5" data-hint="MeshCore, Bergen: 3 naboer, 38&#160;% duplikater" />
+            <circle class="s1" cx="91.1" cy="165.9" r="4.5" data-hint="MeshCore, Vestfold: 3 naboer, 42&#160;% duplikater" />
+            <circle class="s1" cx="91.1" cy="151.0" r="4.5" data-hint="MeshCore, Oslo: 3 naboer, 49&#160;% duplikater" />
+            <circle class="s1" cx="91.1" cy="149.9" r="4.5" data-hint="MeshCore, Skien: 3 naboer, 49&#160;% duplikater" />
+            <circle class="s1" cx="91.1" cy="139.6" r="4.5" data-hint="MeshCore, Trondheim: 3 naboer, 54&#160;% duplikater" />
+            <circle class="s1" cx="91.1" cy="135.7" r="4.5" data-hint="MeshCore, Østfold: 3 naboer, 56&#160;% duplikater" />
+            <circle class="s1" cx="108.2" cy="164.4" r="4.5" data-hint="MeshCore, Oslo: 4 naboer, 42&#160;% duplikater" />
+            <circle class="s1" cx="108.2" cy="162.0" r="4.5" data-hint="MeshCore, Trondheim: 4 naboer, 44&#160;% duplikater" />
+            <circle class="s1" cx="108.2" cy="126.8" r="4.5" data-hint="MeshCore, Trondheim: 4 naboer, 60&#160;% duplikater" />
+            <circle class="s1" cx="108.2" cy="110.8" r="4.5" data-hint="MeshCore, Halmstad: 4 naboer, 67&#160;% duplikater" />
+            <circle class="s1" cx="125.2" cy="196.8" r="4.5" data-hint="MeshCore, Oslo: 5 naboer, 27&#160;% duplikater" />
+            <circle class="s1" cx="125.2" cy="133.1" r="4.5" data-hint="MeshCore, Østfold: 5 naboer, 57&#160;% duplikater" />
+            <circle class="s1" cx="142.2" cy="104.2" r="4.5" data-hint="MeshCore, Vestfold: 6 naboer, 70&#160;% duplikater" />
+            <circle class="s1" cx="176.3" cy="133.7" r="4.5" data-hint="MeshCore, Oslo: 8 naboer, 57&#160;% duplikater" />
+            <circle class="s1" cx="176.3" cy="117.8" r="4.5" data-hint="MeshCore, Vestfold: 8 naboer, 64&#160;% duplikater" />
+            <circle class="s1" cx="193.4" cy="119.5" r="4.5" data-hint="MeshCore, Oslo: 9 naboer, 63&#160;% duplikater" />
+            <circle class="s1" cx="210.4" cy="105.2" r="4.5" data-hint="MeshCore, Østfold: 10 naboer, 70&#160;% duplikater" />
+            <circle class="s1" cx="227.4" cy="112.1" r="4.5" data-hint="MeshCore, Vestfold: 11 naboer, 67&#160;% duplikater" />
+            <circle class="s1" cx="278.6" cy="89.9" r="4.5" data-hint="MeshCore, Oslo: 14 naboer, 77&#160;% duplikater" />
+            <circle class="s1" cx="295.6" cy="102.6" r="4.5" data-hint="MeshCore, Oslo: 15 naboer, 71&#160;% duplikater" />
+            <path class="s2" d="M193.4 92.1l6 6-6 6-6-6z" data-hint="Meshtastic, Trøndelag: 9 naboer, 73&#160;% duplikater" />
+            <text class="key" x="193.4" y="87.1" text-anchor="middle">Trøndelag</text>
+          </svg>
+          <figcaption>Andelen duplikater hos hver mottaker, mot antall <span class="term" data-hint="Nodene mottakeren hører direkte. Her telles de som til sammen står for 90 % av mottakene, så noder som bare høres en sjelden gang, teller ikke med.">naboer</span>. Jo flere naboer, jo flere duplikater, i begge systemene. Punktene er målt. De fargede feltene er simulert, og dekker den midtre halvdelen av de simulerte mottakerne. Meshtastic har bare ett målt punkt: vanlig firmware melder ikke duplikater til MQTT-serveren, men gatewayen Bringebærpai i Trøndelag kjører en tilpasset firmware som gjør det.</figcaption>
+          <details>
+            <summary>Vis tallene</summary>
+            <table>
+              <thead><tr><th>Mottaker</th><th>Naboer</th><th>Duplikater</th></tr></thead>
+              <tbody>
+              <tr><td>MeshCore, Oslo</td><td>1</td><td>0&#160;%</td></tr>
+              <tr><td>MeshCore, Halmstad</td><td>1</td><td>0&#160;%</td></tr>
+              <tr><td>MeshCore, Vestfold</td><td>1</td><td>0&#160;%</td></tr>
+              <tr><td>MeshCore, Bergen</td><td>1</td><td>1&#160;%</td></tr>
+              <tr><td>MeshCore, Oslo</td><td>1</td><td>23&#160;%</td></tr>
+              <tr><td>MeshCore, Oslo</td><td>2</td><td>17&#160;%</td></tr>
+              <tr><td>MeshCore, Østfold</td><td>2</td><td>32&#160;%</td></tr>
+              <tr><td>MeshCore, Trondheim</td><td>2</td><td>34&#160;%</td></tr>
+              <tr><td>MeshCore, Vestfold</td><td>2</td><td>35&#160;%</td></tr>
+              <tr><td>MeshCore, Trondheim</td><td>2</td><td>42&#160;%</td></tr>
+              <tr><td>MeshCore, Vestfold</td><td>2</td><td>44&#160;%</td></tr>
+              <tr><td>MeshCore, Trondheim</td><td>3</td><td>33&#160;%</td></tr>
+              <tr><td>MeshCore, Bergen</td><td>3</td><td>38&#160;%</td></tr>
+              <tr><td>MeshCore, Vestfold</td><td>3</td><td>42&#160;%</td></tr>
+              <tr><td>MeshCore, Oslo</td><td>3</td><td>49&#160;%</td></tr>
+              <tr><td>MeshCore, Skien</td><td>3</td><td>49&#160;%</td></tr>
+              <tr><td>MeshCore, Trondheim</td><td>3</td><td>54&#160;%</td></tr>
+              <tr><td>MeshCore, Østfold</td><td>3</td><td>56&#160;%</td></tr>
+              <tr><td>MeshCore, Oslo</td><td>4</td><td>42&#160;%</td></tr>
+              <tr><td>MeshCore, Trondheim</td><td>4</td><td>44&#160;%</td></tr>
+              <tr><td>MeshCore, Trondheim</td><td>4</td><td>60&#160;%</td></tr>
+              <tr><td>MeshCore, Halmstad</td><td>4</td><td>67&#160;%</td></tr>
+              <tr><td>MeshCore, Oslo</td><td>5</td><td>27&#160;%</td></tr>
+              <tr><td>MeshCore, Østfold</td><td>5</td><td>57&#160;%</td></tr>
+              <tr><td>MeshCore, Vestfold</td><td>6</td><td>70&#160;%</td></tr>
+              <tr><td>MeshCore, Oslo</td><td>8</td><td>57&#160;%</td></tr>
+              <tr><td>MeshCore, Vestfold</td><td>8</td><td>64&#160;%</td></tr>
+              <tr><td>MeshCore, Oslo</td><td>9</td><td>63&#160;%</td></tr>
+              <tr><td>MeshCore, Østfold</td><td>10</td><td>70&#160;%</td></tr>
+              <tr><td>MeshCore, Vestfold</td><td>11</td><td>67&#160;%</td></tr>
+              <tr><td>MeshCore, Oslo</td><td>14</td><td>77&#160;%</td></tr>
+              <tr><td>MeshCore, Oslo</td><td>15</td><td>71&#160;%</td></tr>
+              <tr><td>Meshtastic, Trøndelag</td><td>9</td><td>73&#160;%</td></tr>
+              <tr><td>MeshCore, simulert</td><td>3</td><td>55–62&#160;%</td></tr>
+              <tr><td>MeshCore, simulert</td><td>5</td><td>62–70&#160;%</td></tr>
+              <tr><td>MeshCore, simulert</td><td>10</td><td>73–81&#160;%</td></tr>
+              <tr><td>MeshCore, simulert</td><td>15</td><td>80–85&#160;%</td></tr>
+              <tr><td>Meshtastic, simulert</td><td>3</td><td>45–57&#160;%</td></tr>
+              <tr><td>Meshtastic, simulert</td><td>5</td><td>50–61&#160;%</td></tr>
+              <tr><td>Meshtastic, simulert</td><td>10</td><td>62–72&#160;%</td></tr>
+              <tr><td>Meshtastic, simulert</td><td>15</td><td>70–78&#160;%</td></tr>
+              <tr><td>Meshtastic, simulert</td><td>20</td><td>73–80&#160;%</td></tr>
+            </tbody>
+            </table>
+          </details>
+          <details>
+            <summary>Slik er tallene regnet ut</summary>
+            <ul>
+              <li><strong>Målte punkter, MeshCore:</strong> Hvert punkt er én observatør i Norge eller Sør-Sverige med minst 1&nbsp;000 mottak 7.–12. desember 2026, med tall fra <a href="https://corescope.eth0.no/#/analytics">corescope.eth0.no</a>. Andelen duplikater er mottak av en pakke observatøren allerede har hørt, delt på alle mottak.</li>
+              <li><strong>Målt punkt, Meshtastic:</strong> Én gateway i Trøndelag 6.–12. desember 2026, med tall fra <a href="https://map.868.no/">map.868.no</a>. Gatewayens egne pakker er ikke med.</li>
+              <li><strong>Naboer:</strong> Nodene som sendte pakkene det siste hoppet fram til mottakeren. For MeshCore og i simuleringen telles bare floodede pakker, for Meshtastic-gatewayen alle pakker som er sendt videre. Bare de som til sammen står for 90&nbsp;% av mottakene, telles. I MeshCore kan samme repeater stå med kort eller lang ID i ulike pakker, og disse er slått sammen til én. I Meshtastic er ID-en bare én byte, så to noder kan dele ID, og tallet kan være for lavt.</li>
+              <li><strong>Simuleringen:</strong> Vår egen, bygget på radiomodellen i <a href="https://meshtastic.org/docs/software/meshtasticator/">Meshtastic-prosjektets simulator</a>. Uten endringene under gir den omtrent de samme tallene som simulatoren selv har publisert for Meshtastic. Begge systemene er simulert med de samme radioinnstillingene, ikke med hvert sitt standardoppsett.</li>
+              <li><strong>Nettene:</strong> 10 til 400 noder innenfor en radius på 3&nbsp;km, med én ny melding hvert tiende sekund. Hver størrelse er kjørt 30 ganger i 1&nbsp;000 sekunder.</li>
+              <li><strong>Rollene:</strong> En fjerdedel, halvparten eller tre fjerdedeler av nodene er rutere eller repeatere som bare sender videre. Resten er klienter, og det er de som sender meldingene. Unntaket er pakkene i MeshCore som sendes uten rute: de kommer fra alle slags noder, som i den virkelige meshen. Blandingene er de samme i begge systemene.</li>
+              <li><strong>Trafikken:</strong> Pakkene fordeler seg som i målingene. I Meshtastic floodes 96&nbsp;% og 4&nbsp;% rutes. I MeshCore floodes 84&nbsp;% og 16&nbsp;% rutes. Nær halvparten av de floodede pakkene i MeshCore sendes uten rute og går ikke lenger enn til naboene.</li>
+              <li><strong>Reglene:</strong> I Meshtastic sender klienter en floodet pakke videre hvis de ikke hører at en annen gjør det først, og rutere sender alltid videre. Pakkene starter med de grensene for antall hopp som er målt i Norge, oftest 3, 5 eller 7. En rutet pakke som ikke kommer fram på to forsøk, floodes. I MeshCore sender repeatere hver nye floodede pakke videre én gang, og klienter sender ikke videre.</li>
+              <li><strong>Forbindelsene:</strong> Signalet mellom to noder varierer tilfeldig rundt det avstanden skulle tilsi. Svake forbindelser mister rundt 80&nbsp;% av pakkene, sterke rundt 10&nbsp;%. Så ofte gikk MeshCore-observatørene glipp av pakker vi vet ble sendt.</li>
+              <li><strong>Ikke med:</strong> Kvitteringer for mottatte meldinger, avsendere i MeshCore som prøver på nytt når en melding ikke kommer fram, og grensen på 10&nbsp;% sendetid.</li>
+            </ul>
+          </details>
+        </figure>
+      </section>
+
+      <section aria-labelledby="g6">
+        <div class="section-head">
           <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path class="fill" d="M7 9h12v8H7z" /><path class="fill" d="M7 20h23v8H7z" /><path class="fill" d="M7 31h34v8H7z" /></svg>
-          <h2 id="g5">Pakkestørrelse</h2>
+          <h2 id="g6">Pakkestørrelse</h2>
         </div>
         <p>Pakkene er omtrent like store i begge systemene, men de oppfører seg ulikt på vei gjennom meshen.</p>
         <ul class="tiles">

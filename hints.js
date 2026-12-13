@@ -1,8 +1,9 @@
-// Vocabulary hints: a term marked <span class="term" data-hint="..."> shows its
-// explanation in one shared bubble, on hover, on keyboard focus and on a tap.
+// Hints: anything with data-hint (a term marked <span class="term">, a point in
+// a chart) shows its text in one shared bubble, on hover, on keyboard focus
+// and on a tap.
 // The bubble is placed under the term and kept inside the window.
 (() => {
-  const terms = document.querySelectorAll('.term[data-hint]');
+  const terms = document.querySelectorAll('[data-hint]');
   if (!terms.length) return;
 
   const tip = document.createElement('div');
@@ -46,7 +47,9 @@
   };
 
   for (const term of terms) {
-    term.tabIndex = 0;
+    // Terms in the text are reachable by keyboard; a chart's points are not
+    // (its numbers are in the table under it).
+    if (term.classList.contains('term')) term.tabIndex = 0;
     term.addEventListener('mouseenter', () => show(term));
     term.addEventListener('mouseleave', hide);
     term.addEventListener('focus', () => show(term));
