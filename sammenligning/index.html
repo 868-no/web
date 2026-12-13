@@ -72,7 +72,7 @@
           <li class="tile">
             <h3>MeshCore</h3>
             <p>Standardoppsettet legger opp til infrastruktur.</p>
-            <p>Ad hoc-nettverk støttes også: <span class="term" data-hint="En node du bruker selv, typisk sammen med en telefon.">klienter</span> kan sende <span class="term" data-hint="Én sending på radio: en melding, en posisjon eller andre data.">pakker</span> videre fra og med firmware 1.13.0.</p>
+            <p>Ad hoc-nettverk støttes også: <span class="term" data-hint="En node du bruker selv, typisk sammen med en telefon.">klienter</span> kan sende <span class="term" data-hint="Én sending på radio: en melding, en posisjon eller andre data.">pakker</span> videre fra og med <span class="term" data-hint="Programvaren som kjører på selve radioen.">firmware</span> 1.13.0.</p>
           </li>
         </ul>
       </section>
@@ -113,7 +113,7 @@
           <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M8 24h16M24 24l15-12M24 24l15 12" /><circle class="fill" cx="24" cy="24" r="4.5" /><circle cx="8" cy="24" r="3" /><circle cx="40" cy="11" r="3" /><circle cx="40" cy="37" r="3" /></svg>
           <h2 id="g3">Adressering</h2>
         </div>
-        <p>En pakke er enten til alle eller til én node. Begge systemene bruker en variant av <span class="term" data-hint="Hver node som hører pakken, sender den videre én gang, så den sprer seg utover i meshen.">flooding</span> for pakker til alle, og en variant av <span class="term" data-hint="Pakken følger én bestemt rute mot mottakeren, i stedet for å spres til alle.">ruting</span> for pakker til én node. Hvis ingen rute til noden er kjent, floodes pakken likevel.</p>
+        <p>En pakke er enten til alle eller til én node. Begge systemene bruker en variant av <span class="term" data-hint="Pakken sendes uten at noen bestemt node er bedt om å sende den videre. De som hører den, kan sende den videre, så den sprer seg utover i meshen.">flooding</span> for pakker til alle, og en variant av <span class="term" data-hint="Pakken sier hvilken node som skal sende den videre, og følger slik én rute mot mottakeren i stedet for å spres til alle.">ruting</span> for pakker til én node. Hvis ingen rute til noden er kjent, floodes pakken likevel.</p>
         <ul class="tiles">
           <li class="tile">
             <h3>Meshtastic</h3>
@@ -133,7 +133,7 @@
           <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="18" /><circle cx="24" cy="24" r="11" /><circle class="fill" cx="24" cy="24" r="4.5" /></svg>
           <h2 id="g4">Radiosendinger</h2>
         </div>
-        <p>På radio kan ingen sending rettes mot én node. Alle noder innen rekkevidde hører den, uansett hvem pakken er til. Ruting bestemmer bare hvem som sender pakken videre, ikke hvem som hører den. Hver gang en pakke sendes videre, opptar den kanalen på nytt for alle rundt, så det er antall <span class="term" data-hint="Én gang en node hører en pakke. Samme pakke kan gi flere mottak.">mottak</span>, ikke antall pakker, som viser hvor travel kanalen er. I begge systemene er det floodede pakker nodene hører mest av.</p>
+        <p>På radio kan ingen sending rettes mot én node. Alle noder innen rekkevidde hører den, uansett hvem pakken er til. Ruting bestemmer bare hvem som sender pakken videre, ikke hvem som hører den. Hver gang en pakke sendes videre, opptar den <span class="term" data-hint="Frekvensen alle nodene i meshen sender og lytter på. Bare én kan sende om gangen uten at sendingene forstyrrer hverandre.">kanalen</span> på nytt for alle rundt, så det er antall <span class="term" data-hint="Én gang en node hører en pakke. Samme pakke kan gi flere mottak.">mottak</span>, ikke antall pakker, som viser hvor travel kanalen er. I begge systemene er det floodede pakker nodene hører mest av.</p>
         <ul class="tiles">
           <li class="tile">
             <h3>Meshtastic</h3>
@@ -153,11 +153,11 @@
           <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M14 15v-5h26v22h-5" /><path class="fill" d="M8 16h26v22H8z" /></svg>
           <h2 id="g5">Duplikater</h2>
         </div>
-        <p>Når pakker floodes, hører hver node den samme pakken flere ganger, fra ulike noder som sender den videre. I Meshtastic gjelder det like mye for pakker til én node. I MeshCore gir rutede pakker færre duplikater.</p>
+        <p>Når pakker floodes, hører hver node den samme pakken flere ganger, fra ulike noder som sender den videre. I Meshtastic gjelder det like mye for pakker til én node. I MeshCore gir rutede pakker færre <span class="term" data-hint="Et mottak av en pakke noden allerede har hørt, sendt videre av en annen node.">duplikater</span>.</p>
         <ul class="tiles">
           <li class="tile">
             <h3>Meshtastic</h3>
-            <p>Gatewayen i Trøndelag registrerte rundt 40&nbsp;000 mottak fra andre noder 6.–12. desember 2026, fordelt på rundt 11&nbsp;000 pakker. 73&nbsp;% av mottakene var <span class="term" data-hint="Et mottak av en pakke noden allerede har hørt, sendt videre av en annen node.">duplikater</span>, og det var i snitt 3,7 mottak per pakke. Tallene er de samme for pakker til alle og pakker til én node.</p>
+            <p>Gatewayen i Trøndelag registrerte rundt 40&nbsp;000 mottak fra andre noder 6.–12. desember 2026, fordelt på rundt 11&nbsp;000 pakker. 73&nbsp;% av mottakene var duplikater, og det var i snitt 3,7 mottak per pakke. Tallene er de samme for pakker til alle og pakker til én node.</p>
             <p class="urls"><a href="https://map.868.no/">map.868.no</a></p>
           </li>
           <li class="tile">
