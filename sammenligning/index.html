@@ -9,7 +9,7 @@
     <script src="../theme.js"></script>
 
     <title>Meshtastic og MeshCore · 868.no</title>
-    <meta name="description" content="Hva Meshtastic og MeshCore har til felles, og hvor de skiller seg: roller, ruting, duplikater, hopp, pakkestørrelse og standardoppsett.">
+    <meta name="description" content="Hva Meshtastic og MeshCore har til felles, og hvor de skiller seg: standardoppsett, hopp, ruting, roller, duplikater og pakkestørrelse.">
     <link rel="canonical" href="https://868.no/sammenligning/">
 
     <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
     <meta property="og:locale" content="nb_NO">
     <meta property="og:url" content="https://868.no/sammenligning/">
     <meta property="og:title" content="Meshtastic og MeshCore sammenlignet">
-    <meta property="og:description" content="Hva Meshtastic og MeshCore har til felles, og hvor de skiller seg: roller, ruting, duplikater, hopp, pakkestørrelse og standardoppsett.">
+    <meta property="og:description" content="Hva Meshtastic og MeshCore har til felles, og hvor de skiller seg: standardoppsett, hopp, ruting, roller, duplikater og pakkestørrelse.">
     <meta property="og:image" content="https://868.no/social-preview-1200x630.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -59,28 +59,71 @@
 
       <section aria-labelledby="g0">
         <div class="section-head">
-          <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path class="fill" d="M8 16h12v22H8z" /><path d="M12 21h4" /><path d="M34 38V18M28 38h12" /><path d="M29 13a7 7 0 0 1 10 0M25.5 9.5a12 12 0 0 1 17 0" /></svg>
-          <h2 id="g0">Roller</h2>
+          <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect x="6" y="15" width="36" height="18" rx="9" /><circle class="fill" cx="33" cy="24" r="5.5" /></svg>
+          <h2 id="g0">Standardoppsett</h2>
         </div>
-        <p>Begge systemene støtter stort sett de samme måtene å bygge en mesh på. Begge har egne roller for <span class="term" data-hint="En node du bruker selv, typisk sammen med en telefon.">klienter</span> som ikke sender andres <span class="term" data-hint="Én sending på radio: en melding, en posisjon eller andre data.">pakker</span> videre, og egne roller for <span class="term" data-hint="Fast plasserte noder, gjerne høyt og fritt, satt opp for å bære trafikken til andre.">infrastruktur</span> som alltid gjør det.</p>
+        <p>Rett ut av esken trekker de to systemene i hver sin retning.</p>
+        <ul class="tiles">
+          <li class="tile">
+            <h3>Meshtastic</h3>
+            <p>Standardoppsettet legger opp til <span class="term" data-hint="Et nett som oppstår av seg selv mellom nodene som tilfeldigvis er i nærheten, uten planlagte faste punkter.">ad hoc-nettverk</span>.</p>
+            <p><span class="term" data-hint="Fast plasserte noder, gjerne høyt og fritt, satt opp for å bære trafikken til andre.">Infrastruktur</span> støttes også, med egne roller for det.</p>
+          </li>
+          <li class="tile">
+            <h3>MeshCore</h3>
+            <p>Standardoppsettet legger opp til infrastruktur.</p>
+            <p>Ad hoc-nettverk støttes også: <span class="term" data-hint="En node du bruker selv, typisk sammen med en telefon.">klienter</span> kan sende <span class="term" data-hint="Én sending på radio: en melding, en posisjon eller andre data.">pakker</span> videre fra og med firmware 1.13.0.</p>
+          </li>
+        </ul>
       </section>
 
       <section aria-labelledby="g1">
         <div class="section-head">
-          <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M8 24h16M24 24l15-12M24 24l15 12" /><circle class="fill" cx="24" cy="24" r="4.5" /><circle cx="8" cy="24" r="3" /><circle cx="40" cy="11" r="3" /><circle cx="40" cy="37" r="3" /></svg>
-          <h2 id="g1">Ruting</h2>
+          <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M7 31q8.5-22 17 0q8.5-22 17 0" /><circle class="fill" cx="7" cy="33" r="3.5" /><circle class="fill" cx="24" cy="33" r="3.5" /><circle class="fill" cx="41" cy="33" r="3.5" /></svg>
+          <h2 id="g1">Hopp</h2>
         </div>
-        <p>Begge bruker en variant av <span class="term" data-hint="Hver node som hører pakken, sender den videre én gang, så den sprer seg utover i meshen.">flooding</span> for pakker til alle, og en variant av <span class="term" data-hint="Pakken følger én bestemt vei mot mottakeren, i stedet for å spres til alle.">ruting</span> for pakker til én <span class="term" data-hint="En radio som er med i meshen.">node</span>. I begge systemene blir mesteparten av pakkene i en mesh likevel floodet.</p>
+        <p>Begge støtter flere <span class="term" data-hint="Hver gang en pakke sendes videre av en ny node, er det ett hopp.">hopp</span> enn det som er praktisk brukbart.</p>
+        <ul class="tiles">
+          <li class="tile">
+            <h3>Meshtastic</h3>
+            <p>Opptil 7 hopp mellom klienter som sender videre, eller mellom infrastruktur som ikke er koordinert. Med koordinert infrastruktur er antallet hopp i teorien ubegrenset.</p>
+          </li>
+          <li class="tile">
+            <h3>MeshCore</h3>
+            <p>Grensen avhenger av hvor mange byte som brukes til å identifisere hver <span class="term" data-hint="En radio som er med i meshen.">node</span>. De fleste mesher av moderat størrelse bruker 2 eller 3.</p>
+            <ul class="kit">
+              <li>1 byte <span>opptil 64 hopp</span></li>
+              <li>2 byte <span>opptil 32 hopp</span></li>
+              <li>3 byte <span>opptil 21 hopp</span></li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="g2">
+        <div class="section-head">
+          <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M8 24h16M24 24l15-12M24 24l15 12" /><circle class="fill" cx="24" cy="24" r="4.5" /><circle cx="8" cy="24" r="3" /><circle cx="40" cy="11" r="3" /><circle cx="40" cy="37" r="3" /></svg>
+          <h2 id="g2">Ruting</h2>
+        </div>
+        <p>Begge bruker en variant av <span class="term" data-hint="Hver node som hører pakken, sender den videre én gang, så den sprer seg utover i meshen.">flooding</span> for pakker til alle, og en variant av <span class="term" data-hint="Pakken følger én bestemt vei mot mottakeren, i stedet for å spres til alle.">ruting</span> for pakker til én node. I begge systemene blir mesteparten av pakkene i en mesh likevel floodet.</p>
         <p>For Meshtastic var 77&nbsp;% av pakkene som nådde <span class="term" data-hint="Serveren gatewayene sender til. Kartet på map.868.no leser derfra.">den norske MQTT-serveren</span> 6.–12. desember 2026 pakker til alle, og 23&nbsp;% pakker til én node, av rundt 58&nbsp;000 pakker. Pakker til én node floodes også inntil en vei er lært, så andelen som ble floodet er minst så høy.</p>
         <p class="urls"><a href="https://map.868.no/">map.868.no</a></p>
         <p>For MeshCore viser en måling fra en <span class="term" data-hint="En MeshCore-node som bare sender andres pakker videre.">repeater</span> i Atlanta i juni 2026 at 87&nbsp;% av pakkene ble floodet og 12&nbsp;% rutet, av rundt 17&nbsp;000 pakker på 80 timer.</p>
         <p class="urls"><a href="https://loomwave.org/rfc/case-study-meshcore.md">loomwave.org</a></p>
       </section>
 
-      <section aria-labelledby="g2">
+      <section aria-labelledby="g3">
+        <div class="section-head">
+          <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path class="fill" d="M8 16h12v22H8z" /><path d="M12 21h4" /><path d="M34 38V18M28 38h12" /><path d="M29 13a7 7 0 0 1 10 0M25.5 9.5a12 12 0 0 1 17 0" /></svg>
+          <h2 id="g3">Roller</h2>
+        </div>
+        <p>Begge systemene støtter stort sett de samme måtene å bygge en mesh på. Begge har egne roller for klienter som ikke sender andres pakker videre, og egne roller for infrastruktur som alltid gjør det.</p>
+      </section>
+
+      <section aria-labelledby="g4">
         <div class="section-head">
           <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M14 15v-5h26v22h-5" /><path class="fill" d="M8 16h26v22H8z" /></svg>
-          <h2 id="g2">Duplikater</h2>
+          <h2 id="g4">Duplikater</h2>
         </div>
         <p>Når pakker floodes, hører hver node den samme pakken flere ganger, fra ulike noder som sender den videre. Målinger fra én node i hvert system tyder på at omfanget er omtrent det samme.</p>
         <ul class="tiles">
@@ -97,33 +140,10 @@
         </ul>
       </section>
 
-      <section aria-labelledby="g3">
-        <div class="section-head">
-          <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M7 31q8.5-22 17 0q8.5-22 17 0" /><circle class="fill" cx="7" cy="33" r="3.5" /><circle class="fill" cx="24" cy="33" r="3.5" /><circle class="fill" cx="41" cy="33" r="3.5" /></svg>
-          <h2 id="g3">Hopp</h2>
-        </div>
-        <p>Begge støtter flere <span class="term" data-hint="Hver gang en pakke sendes videre av en ny node, er det ett hopp.">hopp</span> enn det som er praktisk brukbart.</p>
-        <ul class="tiles">
-          <li class="tile">
-            <h3>Meshtastic</h3>
-            <p>Opptil 7 hopp mellom klienter som sender videre, eller mellom infrastruktur som ikke er koordinert. Med koordinert infrastruktur er antallet hopp i teorien ubegrenset.</p>
-          </li>
-          <li class="tile">
-            <h3>MeshCore</h3>
-            <p>Grensen avhenger av hvor mange byte som brukes til å identifisere hver node. De fleste mesher av moderat størrelse bruker 2 eller 3.</p>
-            <ul class="kit">
-              <li>1 byte <span>opptil 64 hopp</span></li>
-              <li>2 byte <span>opptil 32 hopp</span></li>
-              <li>3 byte <span>opptil 21 hopp</span></li>
-            </ul>
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="g4">
+      <section aria-labelledby="g5">
         <div class="section-head">
           <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path class="fill" d="M7 9h12v8H7z" /><path class="fill" d="M7 20h23v8H7z" /><path class="fill" d="M7 31h34v8H7z" /></svg>
-          <h2 id="g4">Pakkestørrelse</h2>
+          <h2 id="g5">Pakkestørrelse</h2>
         </div>
         <p>Pakkene er omtrent like store i begge systemene, men de oppfører seg ulikt på vei gjennom meshen.</p>
         <ul class="tiles">
@@ -134,26 +154,6 @@
           <li class="tile">
             <h3>MeshCore</h3>
             <p>Pakker som floodes, vokser for hvert hopp. Pakker som rutes, krymper.</p>
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="g5">
-        <div class="section-head">
-          <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect x="6" y="15" width="36" height="18" rx="9" /><circle class="fill" cx="33" cy="24" r="5.5" /></svg>
-          <h2 id="g5">Standardoppsett</h2>
-        </div>
-        <p>Rett ut av esken trekker de to systemene i hver sin retning.</p>
-        <ul class="tiles">
-          <li class="tile">
-            <h3>Meshtastic</h3>
-            <p>Standardoppsettet legger opp til <span class="term" data-hint="Et nett som oppstår av seg selv mellom nodene som tilfeldigvis er i nærheten, uten planlagte faste punkter.">ad hoc-nettverk</span>.</p>
-            <p>Infrastruktur støttes også, med egne roller for det.</p>
-          </li>
-          <li class="tile">
-            <h3>MeshCore</h3>
-            <p>Standardoppsettet legger opp til infrastruktur.</p>
-            <p>Ad hoc-nettverk støttes også: klienter kan sende pakker videre fra og med firmware 1.13.0.</p>
           </li>
         </ul>
       </section>
