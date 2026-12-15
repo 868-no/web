@@ -9,7 +9,7 @@
     <script src="../theme.js"></script>
 
     <title>Meshtastic og MeshCore · 868.no</title>
-    <meta name="description" content="Hva Meshtastic og MeshCore har til felles, og hvor de skiller seg: standardoppsett, hopp, ruting, roller, duplikater og pakkestørrelse.">
+    <meta name="description" content="Hva Meshtastic og MeshCore har til felles, og hvor de skiller seg: standardoppsett, hopp, ruting, roller, duplikater, pratsomhet og pakkestørrelse.">
     <link rel="canonical" href="https://868.no/sammenligning/">
 
     <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
     <meta property="og:locale" content="nb_NO">
     <meta property="og:url" content="https://868.no/sammenligning/">
     <meta property="og:title" content="Meshtastic og MeshCore sammenlignet">
-    <meta property="og:description" content="Hva Meshtastic og MeshCore har til felles, og hvor de skiller seg: standardoppsett, hopp, ruting, roller, duplikater og pakkestørrelse.">
+    <meta property="og:description" content="Hva Meshtastic og MeshCore har til felles, og hvor de skiller seg: standardoppsett, hopp, ruting, roller, duplikater, pratsomhet og pakkestørrelse.">
     <meta property="og:image" content="https://868.no/social-preview-1200x630.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -293,8 +293,45 @@
 
       <section aria-labelledby="g6">
         <div class="section-head">
+          <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M7 10h34v22H23l-9 7v-7H7z" /><circle class="fill" cx="16" cy="21" r="2.5" /><circle class="fill" cx="24" cy="21" r="2.5" /><circle class="fill" cx="32" cy="21" r="2.5" /></svg>
+          <h2 id="g6">Pratsomhet</h2>
+        </div>
+        <p>Hvor pratsom en node er, handler om hvor mange egne pakker den sender. Pakker den sender videre for andre, telles ikke her. Bare pakker som ble hørt av en gateway eller observatør er med, så de virkelige tallene er høyere. I begge systemene er det nodene selv som står for det meste, ikke folk som skriver: trafikken er like stor om natten som om dagen, mens det er få meldinger om natten.</p>
+        <ul class="tiles">
+          <li class="tile">
+            <h3>Meshtastic</h3>
+            <p>464 noder sendte rundt 51&nbsp;000 pakker 9.–14. desember 2026, i snitt 18 per node per dag. Halvparten av nodene sendte færre enn 9 per dag, og den mest aktive tidelen sto for halvparten av pakkene.</p>
+            <p>Nodene sender <span class="term" data-hint="Nodens navn, maskinvare og offentlige nøkkel.">nodeinfo</span>, posisjon og <span class="term" data-hint="Måleverdier fra noden, som batterinivå, spenning og temperatur.">telemetri</span> om seg selv med faste mellomrom, i snitt 13 slike pakker per node per dag.</p>
+            <ul class="kit">
+              <li>Nodeinfo, posisjon og telemetri <span>69&nbsp;%</span></li>
+              <li>Sporing av ruter (traceroute) <span>10&nbsp;%</span></li>
+              <li>Meldinger <span>5&nbsp;%</span></li>
+              <li>Annet <span>16&nbsp;%</span></li>
+            </ul>
+            <p class="urls"><a href="https://map.868.no/">map.868.no</a></p>
+          </li>
+          <li class="tile">
+            <h3>MeshCore</h3>
+            <p>Minst 1&nbsp;069 noder sendte rundt 89&nbsp;000 pakker 9.–14. desember 2026, i snitt 11 til 14 per node per dag. Bare en fjerdedel av pakkene inneholder avsenderens offentlige nøkkel. De fleste oppgir avsenderen med bare én byte, som mange noder deler, så antallet noder er usikkert, og fordelingen mellom nodene er ukjent.</p>
+            <p>Om seg selv sender en node bare <span class="term" data-hint="En pakke der en MeshCore-node forteller om seg selv: navn, offentlig nøkkel og eventuelt posisjon.">adverts</span>, i snitt 1,4 per dag for de 851 nodene som sendte noen. Det meste er noder som leser av andre noder: de ber en repeater, en romserver eller en sensor om status, telemetri eller naboliste, og får svar. Innholdet er kryptert, så fordelingen mellom de tre er ukjent. Ti par av noder sto for over halvparten av avlesingene.</p>
+            <ul class="kit">
+              <li>Avlesing av status, telemetri og naboer hos andre noder <span>36&nbsp;%</span></li>
+              <li>Svar på avlesinger og innlogginger <span>16&nbsp;%</span></li>
+              <li>Innlogging og lignende <span>8&nbsp;%</span></li>
+              <li>Meldinger <span>15&nbsp;%</span></li>
+              <li>Søk etter naboer <span>11&nbsp;%</span></li>
+              <li>Adverts <span>8&nbsp;%</span></li>
+              <li>Annet <span>6&nbsp;%</span></li>
+            </ul>
+            <p class="urls"><a href="https://corescope.eth0.no/#/analytics">corescope.eth0.no</a></p>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="g7">
+        <div class="section-head">
           <svg class="graphic" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path class="fill" d="M7 9h12v8H7z" /><path class="fill" d="M7 20h23v8H7z" /><path class="fill" d="M7 31h34v8H7z" /></svg>
-          <h2 id="g6">Pakkestørrelse</h2>
+          <h2 id="g7">Pakkestørrelse</h2>
         </div>
         <p>Pakkene er omtrent like store i begge systemene, men de oppfører seg ulikt på vei gjennom meshen.</p>
         <ul class="tiles">
